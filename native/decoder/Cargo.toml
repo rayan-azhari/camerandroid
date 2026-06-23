@@ -1,0 +1,17 @@
+[package]
+name = "decoder"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+log.workspace = true
+frame-bus.workspace = true
+
+# Decode is standardised on ffmpeg/libav for Windows + Linux portability. Bind the LGPL build to
+# stay MIT-friendly (see THIRD_PARTY_NOTICES.md). Wire this up in Phase 0/3.
+# [target.'cfg(any())'.dependencies]
+# ffmpeg-next = "7"

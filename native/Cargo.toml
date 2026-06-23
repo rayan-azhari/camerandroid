@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "frame-bus",
+    "decoder",
+    "sink",
+    "sink/vcam-directshow",
+    "sink/vcam-mediafoundation",
+    "sink/vcam-v4l2loopback",
+    "app",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["Antigravity Cam contributors"]
+repository = "https://github.com/antigravity-cam/camera"
+rust-version = "1.77"
+
+# Shared dependency versions for all crates in the workspace.
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+log = "0.4"
+env_logger = "0.11"
+bytes = "1"
+
+frame-bus = { path = "frame-bus" }
+decoder = { path = "decoder" }
+sink = { path = "sink" }

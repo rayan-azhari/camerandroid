@@ -1,0 +1,18 @@
+[package]
+name = "vcam-directshow"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Windows DirectShow virtual camera sink, backed by the (MIT) Softcam library."
+
+[target.'cfg(windows)'.dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+log.workspace = true
+frame-bus.workspace = true
+sink.workspace = true
+# windows = { version = "0.58", features = ["Win32_Media_DirectShow"] }  # wire up in Phase 1
+
+# Softcam (vendored under ../../../vendor/softcam, MIT) provides the shared-memory sender + the
+# DirectShow filter loaded into consuming apps. Build glue via a build.rs in Phase 1.

@@ -1,0 +1,37 @@
+# ─── Rust / native ───────────────────────────────────────────────
+target/
+**/*.rs.bk
+*.pdb
+
+# ─── Node / desktop frontend ─────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# ─── Tauri ───────────────────────────────────────────────────────
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+
+# ─── Android / Gradle ────────────────────────────────────────────
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+*.iml
+*.apk
+*.aab
+*.keystore
+
+# ─── Vendored upstream build artifacts ───────────────────────────
+vendor/**/build/
+vendor/**/target/
+
+# ─── Editors / OS ────────────────────────────────────────────────
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

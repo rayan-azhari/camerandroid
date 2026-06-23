@@ -1,0 +1,18 @@
+[package]
+name = "vcam-v4l2loopback"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Linux virtual camera sink writing decoded frames to a v4l2loopback /dev/videoN node."
+
+# LATER PHASE (Linux track, after Windows v1 ships). v4l2loopback itself is a GPL kernel module
+# installed separately (akmod-v4l2loopback, RPM Fusion) — we only talk to its device node via V4L2
+# ioctls, so it does not affect this crate's MIT license. See THIRD_PARTY_NOTICES.md.
+[target.'cfg(target_os = "linux")'.dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+log.workspace = true
+frame-bus.workspace = true
+sink.workspace = true
+# v4l = "0.14"  # or raw ioctls; wire up in Phase L1

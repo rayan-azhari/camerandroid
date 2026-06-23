@@ -1,0 +1,17 @@
+[package]
+name = "vcam-mediafoundation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Windows Media Foundation virtual camera sink via MFCreateVirtualCamera (Win11 22H2+)."
+
+[target.'cfg(windows)'.dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+log.workspace = true
+frame-bus.workspace = true
+sink.workspace = true
+# windows = { version = "0.58", features = ["Win32_Media_MediaFoundation"] }  # Phase 4
+
+# Reference implementation: smourier/VCamSample (MIT). NOT BestCam (GPL). See THIRD_PARTY_NOTICES.md.

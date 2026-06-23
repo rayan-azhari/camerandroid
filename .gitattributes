@@ -1,0 +1,13 @@
+# Normalise line endings to LF in the repo (important: Linux is a build target).
+* text=auto eol=lf
+
+# Keep shell/Gradle wrappers LF even on Windows checkouts.
+*.sh   text eol=lf
+gradlew text eol=lf
+
+# Treat known binaries as binary.
+*.png  binary
+*.jpg  binary
+*.keystore binary
+*.apk  binary
+*.aab  binary
